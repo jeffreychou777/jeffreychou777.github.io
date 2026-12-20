@@ -10,7 +10,7 @@ Personal homepage of Junfei Zhou, served by GitHub Pages as plain static files. 
 | `assets/style.css` | All styling. Colors, type and spacing are defined as CSS variables at the top. |
 | `assets/site.js` | Navigation, saved theme preference and citation counts. |
 | `assets/fonts/` | Self-hosted Latin subsets of Newsreader (headings) and IBM Plex Sans (body), from Fontsource. |
-| `images/` | Original portrait, research figures, paper texture and favicons. The photo treatment is applied in CSS. |
+| `images/` | Original portrait, research figures, paper texture and favicons. The portrait and paper figures keep their original colors in both themes. |
 | `google_scholar_crawler/` | Script that pulls citation counts from Google Scholar. Run by the workflow below. |
 | `.github/workflows/google_scholar_crawler.yaml` | Daily job that publishes `gs_data.json` to the `google-scholar-stats` branch. |
 
