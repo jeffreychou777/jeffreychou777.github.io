@@ -32,7 +32,7 @@ python3 -m http.server 8000
 
 ## Google Scholar citations
 
-The workflow runs every day at 08:00 UTC, on every push to `main`, and on demand from the Actions tab. It needs one repository secret, `GOOGLE_SCHOLAR_ID`, set to the `user=` value from your Scholar profile URL. The page fetches the result through jsDelivr and matches papers by title; if the data is missing or Scholar blocks the crawler, the counts simply stay hidden.
+The workflow runs every day at 08:00 UTC, on every push to `main`, and on demand from the Actions tab. It needs one repository secret, `GOOGLE_SCHOLAR_ID`, set to the `user=` value from your Scholar profile URL. The page reads the latest snapshot from GitHub with jsDelivr as a fallback and matches papers by title. A failed fetch leaves the previous snapshot intact. To check freshness, inspect the `updated` field in `gs_data.json` on the `google-scholar-stats` branch and the publish step in the latest workflow run.
 
 ## Visitor map
 

@@ -73,11 +73,29 @@ trackSection();
 /* Google Scholar citation counts, produced by .github/workflows/google_scholar_crawler.yaml
    and published on the `google-scholar-stats` branch. Fails silently if unavailable. */
 (function () {
-  var url = "https://cdn.jsdelivr.net/gh/jeffreychou777/jeffreychou777.github.io@google-scholar-stats/gs_data.json";
+  const primary = "https://api.github.com/repos/jeffreychou777/jeffreychou777.github.io/contents/gs_data.json?ref=google-scholar-stats";
+  const backup = "https://cdn.jsdelivr.net/gh/jeffreychou777/jeffreychou777.github.io@google-scholar-stats/gs_data.json";
+
+  async function readStats(url, headers) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, { headers, signal: controller.signal, cache: "no-cache" });
+      if (!response.ok) throw new Error("Citation data unavailable");
+      const data = await response.json();
+      if (!Number.isInteger(data.citedby) || !data.publications) throw new Error("Invalid citation data");
+      return data;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
-  fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (d) {
+  readStats(primary, { Accept: "application/vnd.github.raw+json" })
+    .catch(() => readStats(backup))
+    .then(function (d) {
     var total = document.getElementById("gs-total");
-    if (total && d.citedby) { total.textContent = d.citedby + " citations"; total.hidden = false; }
+    if (total) { total.textContent = d.citedby + " citations"; total.hidden = false; }
     var byTitle = {};
     Object.keys(d.publications || {}).forEach(function (k) {
       var p = d.publications[k];
