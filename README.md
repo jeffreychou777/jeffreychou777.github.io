@@ -6,21 +6,22 @@ Personal homepage of Junfei Zhou, served by GitHub Pages as plain static files. 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page. Edit content here. |
+| `index.html` | Page content, metadata, and section links. |
 | `assets/style.css` | All styling. Colors, type and spacing are defined as CSS variables at the top. |
-| `assets/fonts/` | Self-hosted Latin subsets of Newsreader (headings) and IBM Plex Sans (body), taken from the fontsource packages on jsDelivr. |
-| `images/` | Portrait, paper thumbnails and favicons. Keep paper thumbnails around 480 px wide; they are shown at 160 px. |
+| `assets/site.js` | Navigation, saved theme preference and citation counts. |
+| `assets/fonts/` | Self-hosted Latin subsets of Newsreader (headings) and IBM Plex Sans (body), from Fontsource. |
+| `images/` | Original portrait, research figures, paper texture and favicons. The photo treatment is applied in CSS. |
 | `google_scholar_crawler/` | Script that pulls citation counts from Google Scholar. Run by the workflow below. |
 | `.github/workflows/google_scholar_crawler.yaml` | Daily job that publishes `gs_data.json` to the `google-scholar-stats` branch. |
 
 ## Editing content
 
-Everything lives in `index.html`. Sections use the same two patterns:
+Edit the introduction and contact details in `#about` in `index.html`. The remaining sections use two patterns.
 
 - `ul.ledger` rows for dated items (news, honors, experience, education): a `ledger__date` span followed by a `ledger__text` span.
-- `li.pub` entries for publications: year, thumbnail, venue line, title, authors, links. Add `data-scholar-title="<exact paper title>"` on the hidden `li` at the end of the links row to get a "Cited by" count filled in automatically.
+- `li.pub` entries with a linked thumbnail, venue and year, title, authors and links. Add `data-scholar-title="<exact paper title>"` on the hidden `li` at the end of the links row to get a "Cited by" count filled in automatically.
 
-The sidebar on wide screens lists the sections; add a matching `<a href="#id">` there when you add a section.
+For each new section add a matching `<a href="#id">` to `#navigation` in document order. Mobile and desktop share the same links.
 
 ## Preview locally
 

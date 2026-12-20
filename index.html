@@ -11,7 +11,7 @@
   <meta property="og:description" content="M.S. student in Artificial Intelligence at Southwest Jiaotong University. Automation for driving and embodied agents, 3D vision, world models.">
   <meta property="og:url" content="https://jeffreychou777.github.io/">
   <meta property="og:image" content="https://jeffreychou777.github.io/images/portrait.jpg">
-  <meta name="theme-color" content="#fcfcfa">
+  <meta name="theme-color" content="#f7f5ee">
   <link rel="icon" href="images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -19,6 +19,12 @@
   <link rel="manifest" href="images/site.webmanifest">
   <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
   {
@@ -37,42 +43,64 @@
   </script>
 </head>
 <body>
-<nav class="railnav" aria-label="Sections">
-  <ul class="railnav__list">
-    <li><a class="railnav__link" href="#about"><span class="railnav__bar"></span><span class="railnav__label">About</span></a></li>
-    <li><a class="railnav__link" href="#news"><span class="railnav__bar"></span><span class="railnav__label">News</span></a></li>
-    <li><a class="railnav__link" href="#publications"><span class="railnav__bar"></span><span class="railnav__label">Publications</span></a></li>
-    <li><a class="railnav__link" href="#honors"><span class="railnav__bar"></span><span class="railnav__label">Honors &amp; Awards</span></a></li>
-    <li><a class="railnav__link" href="#experience"><span class="railnav__bar"></span><span class="railnav__label">Experience</span></a></li>
-    <li><a class="railnav__link" href="#education"><span class="railnav__bar"></span><span class="railnav__label">Education</span></a></li>
-  </ul>
-</nav>
-
-<div class="page">
-
-  <header class="masthead">
-    <div>
-      <h1 class="masthead__name">Junfei Zhou</h1>
-      <p class="masthead__role">M.S. student in Artificial Intelligence, Southwest Jiaotong University</p>
-      <p class="masthead__place">Chengdu, China</p>
-      <ul class="inline-list">
-        <li><a href="mailto:jeffreychou777@gmail.com">Email</a></li>
-        <li><a href="https://scholar.google.com/citations?user=RgJByQ4AAAAJ">Google Scholar</a> <span class="muted" id="gs-total" hidden></span></li>
-        <li><a href="https://github.com/jeffreychou777">GitHub</a></li>
-      </ul>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="signature" href="#about" aria-label="Junfei Zhou, home">
+        <svg viewBox="0 0 72 50" aria-hidden="true">
+          <path fill="currentColor" d="M7 18C11 12 31 4 35 6c4 2-2 16-7 24C23 39 13 49 7 45 1 41 13 31 26 26l2-4c-13 3-22 10-23 10-2 0-1-2 2-4 4-3 16-7 22-9 3-6 4-9 3-10-3-1-18 6-25 9Zm17 11C14 33 6 41 9 42c3 2 11-7 15-13Z"/>
+          <path fill="currentColor" d="M30 17C35 13 55 6 59 8c5 3-15 16-26 27 6-2 21-5 28-4 4 0 5 2 4 3-11-3-34 5-37 5-2 0-3-2-2-3 10-9 25-21 29-25-6 1-21 7-24 8-1 0-2-1-1-2Z"/>
+          <circle cx="66" cy="38" r="2.5" fill="var(--clay)"/>
+        </svg>
+      </a>
+      <nav id="navigation" aria-label="Sections">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#honors">Honors</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
     </div>
-    <img class="masthead__portrait" src="images/portrait.jpg" alt="Portrait of Junfei Zhou" width="104" height="130">
   </header>
 
-  <main>
-
-    <section class="section" id="about">
-      <h2 class="section__label">About</h2>
-      <div class="section__body">
-        <p>I am an M.S. student in Artificial Intelligence at Southwest Jiaotong University, advised by Prof. <a href="https://itsgroups.github.io/">Penglin Dai</a>. I received my B.S. in Big Data Management and Application from Chang'an University in 2024, where I was advised by Prof. <a href="https://scholar.google.com/citations?hl=en&amp;user=hr8eDYsAAAAJ">Jianwu Fang</a>.</p>
-        <p>My research focuses on automation for driving and embodied agents, 3D vision, and world models.</p>
-        <p class="notice">I am seeking research opportunities in automation (driving and embodied), and am available in mainland China, Hong Kong SAR, and Singapore. Feel free to reach me at <a href="mailto:jeffreychou777@gmail.com">jeffreychou777@gmail.com</a> or <a href="mailto:jeffreychou@my.swjtu.edu.cn">jeffreychou@my.swjtu.edu.cn</a>.</p>
+  <main class="wrap">
+    <section tabindex="-1" id="about" class="hero" aria-label="About">
+      <h1>Junfei <em>Zhou</em></h1>
+      <figure class="portrait">
+        <div class="print">
+          <img src="images/portrait.jpg" alt="Portrait of Junfei Zhou" width="312" height="390" fetchpriority="high">
+        </div>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          Chengdu, China
+        </figcaption>
+      </figure>
+      <div class="bio">
+        <p>I’m an M.S. student in Artificial Intelligence at Southwest Jiaotong University, advised by Prof. <a href="https://itsgroups.github.io/">Penglin Dai</a>.</p>
+        <p>My research focuses on autonomous driving and embodied AI, with an emphasis on 3D vision and world models.</p>
       </div>
+      <ul class="contacts">
+        <li><a href="mailto:jeffreychou777@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=RgJByQ4AAAAJ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/jeffreychou777">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a></li>
+      </ul>
+      <details class="opportunities">
+        <summary>Open to research opportunities<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>I’m looking for research roles in autonomous driving and embodied AI in mainland China, Hong Kong SAR, and Singapore.</p>
+        <a href="mailto:jeffreychou777@gmail.com">jeffreychou777@gmail.com</a>
+        <a href="mailto:jeffreychou@my.swjtu.edu.cn">jeffreychou@my.swjtu.edu.cn</a>
+      </details>
     </section>
 
     <section class="section" id="news">
@@ -85,63 +113,60 @@
           </li>
           <li>
             <span class="ledger__date">Sep 2025</span>
-            <span class="ledger__text">One paper accepted at NeurIPS 2025.</span>
+            <span class="ledger__text">Our paper on collaborative perception was accepted at <strong>NeurIPS 2025</strong>.</span>
           </li>
           <li>
             <span class="ledger__date">Feb 2024</span>
-            <span class="ledger__text">One paper accepted at CVPR 2024 as a Highlight.</span>
+            <span class="ledger__text">Our paper on accident video understanding was selected as a <strong>CVPR 2024 Highlight</strong>.</span>
           </li>
         </ul>
       </div>
     </section>
 
     <section class="section" id="publications">
-      <h2 class="section__label">Publications</h2>
+      <div><h2 class="section__label">Publications</h2><span id="gs-total" hidden></span></div>
       <div class="section__body">
         <ol class="pubs">
 
           <li class="pub">
-            <span class="pub__year">2026</span>
-            <figure class="pub__figure"><img src="images/anyscene.png" alt="AnyScene" loading="lazy"></figure>
+            <figure class="pub__figure"><a href="https://arxiv.org/abs/2605.26113"><img src="images/anyscene.png" alt="Read paper on AnyScene" loading="lazy"></a></figure>
             <div>
               <p class="pub__venue">arXiv preprint, 2026</p>
               <h3 class="pub__title">AnyScene: Towards Highly Controllable Driving Scene Generation at Anywhere and Beyond</h3>
               <p class="pub__authors">Haiming Zhang*, <strong>Junfei Zhou</strong>*, Feng Jiang*, Jingzhong Li*, Zhenglong Guo, Penglin Dai, Jifeng Dai, Yan Xie, Benjin Zhu <span class="fn">(* equal contribution)</span></p>
-              <ul class="inline-list pub__links">
+              <ul class="pub__links">
                 <li><a href="https://arxiv.org/abs/2605.26113">Paper</a></li>
-                <li class="muted" data-scholar-title="AnyScene: Towards Highly Controllable Driving Scene Generation at Anywhere and Beyond" hidden></li>
+                <li data-scholar-title="AnyScene: Towards Highly Controllable Driving Scene Generation at Anywhere and Beyond" hidden></li>
               </ul>
             </div>
           </li>
 
           <li class="pub">
-            <span class="pub__year">2025</span>
-            <figure class="pub__figure"><img src="images/gencomm.jpg" alt="GenComm framework overview" loading="lazy"></figure>
+            <figure class="pub__figure"><a href="https://arxiv.org/pdf/2510.19618"><img src="images/gencomm.jpg" alt="Read the GenComm paper" loading="lazy"></a></figure>
             <div>
               <p class="pub__venue">NeurIPS 2025</p>
               <h3 class="pub__title">Pragmatic Heterogeneous Collaborative Perception via Generative Communication Mechanism</h3>
               <p class="pub__authors"><strong>Junfei Zhou</strong>, Penglin Dai, Quanmin Wei, Bingyi Liu, Xiao Wu, Jianping Wang</p>
-              <ul class="inline-list pub__links">
+              <ul class="pub__links">
                 <li><a href="https://arxiv.org/pdf/2510.19618">Paper</a></li>
                 <li><a href="https://github.com/jeffreychou777/GenComm">Code</a></li>
                 <li><a href="https://jeffreychou777.github.io/GenComm/">Project page</a></li>
-                <li class="muted" data-scholar-title="Pragmatic Heterogeneous Collaborative Perception via Generative Communication Mechanism" hidden></li>
+                <li data-scholar-title="Pragmatic Heterogeneous Collaborative Perception via Generative Communication Mechanism" hidden></li>
               </ul>
             </div>
           </li>
 
           <li class="pub">
-            <span class="pub__year">2024</span>
-            <figure class="pub__figure"><img src="images/mm-au.jpg" alt="MM-AU accident video understanding tasks" loading="lazy"></figure>
+            <figure class="pub__figure"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Fang_Abductive_Ego-View_Accident_Video_Understanding_for_Safe_Driving_Perception_CVPR_2024_paper.pdf"><img src="images/mm-au.jpg" alt="Read the MM-AU paper" loading="lazy"></a></figure>
             <div>
               <p class="pub__venue">CVPR 2024 &middot; <span class="hl">Highlight</span> (top 2.8% of 11,532 submissions)</p>
               <h3 class="pub__title">Abductive Ego-View Accident Video Understanding for Safe Driving Perception</h3>
               <p class="pub__authors">Jianwu Fang*, Lei-lei Li*, <strong>Junfei Zhou</strong>*, Junbin Xiao, Hongkai Yu, Chen Lv, Jianru Xue, Tat-Seng Chua <span class="fn">(* equal contribution)</span></p>
-              <ul class="inline-list pub__links">
+              <ul class="pub__links">
                 <li><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Fang_Abductive_Ego-View_Accident_Video_Understanding_for_Safe_Driving_Perception_CVPR_2024_paper.pdf">Paper</a></li>
                 <li><a href="https://github.com/jeffreychou777/LOTVS-MM-AU">Code</a></li>
                 <li><a href="http://www.lotvsmmau.net/">Project page</a></li>
-                <li class="muted" data-scholar-title="Abductive Ego-View Accident Video Understanding for Safe Driving Perception" hidden></li>
+                <li data-scholar-title="Abductive Ego-View Accident Video Understanding for Safe Driving Perception" hidden></li>
               </ul>
             </div>
           </li>
@@ -181,75 +206,22 @@
         <ul class="ledger">
           <li>
             <span class="ledger__date">2024 &ndash; 2027</span>
-            <span class="ledger__text">M.S. in Artificial Intelligence, Southwest Jiaotong University <span class="sub">Sep 2024 &ndash; Jun 2027 (expected). Advisor: Prof. Penglin Dai</span></span>
+            <span class="ledger__text">M.S. in Artificial Intelligence, Southwest Jiaotong University <span class="sub">Sep 2024 &ndash; Jun 2027 (expected). Advised by Prof. <a href="https://itsgroups.github.io/">Penglin Dai</a>.</span></span>
           </li>
           <li>
             <span class="ledger__date">2020 &ndash; 2024</span>
-            <span class="ledger__text">B.S. in Big Data Management and Application, Chang'an University <span class="sub">Sep 2020 &ndash; Jun 2024. Advisor: Prof. Jianwu Fang</span></span>
+            <span class="ledger__text">B.S. in Big Data Management and Application, Chang'an University <span class="sub">Sep 2020 &ndash; Jun 2024. Advised by Prof. <a href="https://scholar.google.com/citations?hl=en&amp;user=hr8eDYsAAAAJ">Jianwu Fang</a>.</span></span>
           </li>
         </ul>
       </div>
     </section>
 
   </main>
-
-  <footer class="footer">
-    <div class="visitor-map" id="visitor-map"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=a&amp;t=n&amp;d=Rj-rwhRwdeZRgkjatu6Sj-c0hbBItAbu7EN8lcQCWrY&amp;co=fcfcfa&amp;ct=808080&amp;cmo=3acc3a&amp;cmn=ff5353"></script></div>
-    <div>&copy; 2026 Junfei Zhou</div>
+  <footer class="wrap footer">
+    <span>&copy; 2026 Junfei Zhou</span>
+    <a href="#about">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    <div class="visitor-map" id="visitor-map"><script async id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=a&amp;t=n&amp;d=Rj-rwhRwdeZRgkjatu6Sj-c0hbBItAbu7EN8lcQCWrY&amp;co=f7f5ee&amp;ct=808080&amp;cmo=3acc3a&amp;cmn=ff5353"></script></div>
   </footer>
-
-</div>
-
-<script>
-/* Rail navigation scroll-spy: mark the section currently in view. */
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll(".railnav__link"));
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
-  if (!links.length || !sections.length) return;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var probe = window.scrollY + window.innerHeight * 0.3;
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    var current = sections[0];
-    sections.forEach(function (s) { if (s.offsetTop <= probe) current = s; });
-    if (atBottom) current = sections[sections.length - 1];
-    links.forEach(function (a) { a.classList.toggle("is-active", a === byId[current.id]); });
-  }
-  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
-})();
-</script>
-
-<script>
-/* Google Scholar citation counts, produced by .github/workflows/google_scholar_crawler.yaml
-   and published on the `google-scholar-stats` branch. Fails silently if unavailable. */
-(function () {
-  var url = "https://cdn.jsdelivr.net/gh/jeffreychou777/jeffreychou777.github.io@google-scholar-stats/gs_data.json";
-  var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
-  fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (d) {
-    var total = document.getElementById("gs-total");
-    if (total && d.citedby) { total.textContent = "(cited by " + d.citedby + ")"; total.hidden = false; }
-    var byTitle = {};
-    Object.keys(d.publications || {}).forEach(function (k) {
-      var p = d.publications[k];
-      var t = norm(p.bib && p.bib.title);
-      if (t) byTitle[t] = p.num_citations || 0;
-    });
-    document.querySelectorAll("[data-scholar-title]").forEach(function (el) {
-      var t = norm(el.getAttribute("data-scholar-title"));
-      var n = byTitle[t];
-      if (n === undefined) {
-        Object.keys(byTitle).some(function (k) { if (k.indexOf(t) === 0 || t.indexOf(k) === 0) { n = byTitle[k]; return true; } });
-      }
-      if (n > 0) { el.textContent = "Cited by " + n; el.hidden = false; }
-    });
-  }).catch(function () {});
-})();
-</script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
