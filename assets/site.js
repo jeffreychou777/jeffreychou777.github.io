@@ -1,6 +1,7 @@
 const root = document.documentElement;
 const siteHeader = document.querySelector('.header');
 const theme = document.querySelector('.theme');
+const email = document.querySelector('.email');
 const menu = document.querySelector('.menu');
 const links = [...document.querySelectorAll('nav a')];
 const sections = links.map(link => document.querySelector(link.hash));
@@ -27,13 +28,21 @@ function setMenu(open) {
 }
 menu.addEventListener('click', () => setMenu(!siteHeader.classList.contains('expanded')));
 document.addEventListener('click', e => {
+  if (!email.contains(e.target)) email.open = false;
   if (!siteHeader.contains(e.target) || e.target.closest('a')) setMenu(false);
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && email.open) {
+    email.open = false;
+    email.querySelector('summary').focus();
+  }
   if (e.key === 'Escape' && siteHeader.classList.contains('expanded')) {
     setMenu(false);
     menu.focus();
   }
+});
+email.addEventListener('focusout', e => {
+  if (e.relatedTarget && !email.contains(e.relatedTarget)) email.open = false;
 });
 siteHeader.addEventListener('focusout', e => {
   if (e.relatedTarget && !siteHeader.contains(e.relatedTarget)) setMenu(false);

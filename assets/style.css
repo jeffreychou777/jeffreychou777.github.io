@@ -116,7 +116,7 @@ strong { font-weight: 500; color: var(--ink) }
 nav { gap: clamp(22px, 2.6vw, 40px) }
 nav a { position: relative; font-size: 15px; padding: 10px 0; color: var(--text); text-decoration: none }
 nav a[aria-current] { color: var(--ink) }
-nav a[aria-current]::after, .opportunities summary::before {
+nav a[aria-current]::after {
   content: "";
   display: block;
   width: 6px;
@@ -146,17 +146,23 @@ h1 em { font-weight: 340; letter-spacing: -.037em }
 .bio p + p { margin-top: 14px }
 .bio a, .ledger a { text-decoration-color: var(--clay) }
 .contacts { flex-wrap: wrap; gap: 12px 32px; margin-top: 30px }
-.contacts a { gap: 9px; font-size: 16px; font-weight: 500; text-decoration: none }
-.opportunities { margin-top: 28px; color: var(--soft); font-size: 15px }
-summary { gap: 10px; width: fit-content; list-style: none }
+.contacts a, .contacts summary { gap: 9px; font-size: 16px; font-weight: 500; text-decoration: none }
+summary { color: var(--ink); list-style: none }
 summary::-webkit-details-marker { display: none }
-.opportunities summary::before { width: 8px; height: 8px; background: #78805c }
-[data-theme="dark"] summary::before { background: #b6bd91 }
-summary svg { width: 16px; height: 16px; transition: transform .2s }
-[open] summary svg { transform: rotate(180deg) }
-.opportunities p { margin-block: .7em .25em }
-.opportunities a { display: inline-block; margin-right: 1em; overflow-wrap: anywhere }
-.portrait { grid-column: 2; grid-row: 1 / span 4; justify-self: center; align-self: start; width: min(86%, 256px); margin-top: 4px }
+.chevron { width: 1em; height: 1em; margin-left: -.35em; transition: transform .2s }
+[open] .chevron { transform: rotate(180deg) }
+.email { position: relative }
+.addresses {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  background: var(--paper);
+  padding: 6px 16px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 5px 16px #32271812;
+}
+.contacts .addresses a { font-size: 14px; font-weight: 400; padding-block: 6px }
+.portrait { grid-column: 2; grid-row: 1 / span 3; justify-self: center; align-self: start; width: min(78%, 232px); margin-top: 4px }
 .print {
   padding: 10px;
   background: #fffef9;
@@ -228,26 +234,25 @@ h2::after { content: "."; color: var(--clay) }
   h2 { max-width: none }
   .section__body { margin-top: 26px }
   .hero { padding-block: 48px 58px; grid-template-columns: 62% 1fr }
-  .portrait { width: 95% }
+  .portrait { width: 86% }
   .contacts { gap: 16px }
-  .contacts a { font-size: 15px; gap: 6px }
+  .contacts a, .contacts summary { font-size: 15px; gap: 6px }
 }
 @media (max-width: 680px) {
   :root { --bar: 68px }
   body::before { height: 470px; background-size: 710px auto; opacity: .63 }
   .wrap { width: 87.5% }
-  .contacts a { padding: 4px 0 }
-  .hero { grid-template-columns: 1fr 27%; gap: 0 4%; align-items: center; padding-block: 43px 44px }
+  .contacts a, .contacts summary { padding: 4px 0 }
+  .hero { grid-template-columns: 1fr 24.5%; gap: 0 4%; align-items: center; padding-block: 43px 44px }
   h1 { font-size: 11.15vw; line-height: 1; margin-top: .08em }
   .portrait { display: contents }
   .print { grid-column: 2; grid-row: 1 / span 2; padding: 4px; margin-right: 3px }
   figcaption { justify-content: flex-start; font-size: 13px; margin-top: 0; align-self: start; gap: 4px }
   figcaption svg { width: 14px }
-  .bio, .contacts, .opportunities { grid-column: 1/-1 }
+  .bio, .contacts { grid-column: 1/-1 }
   .bio { margin-top: 32px; font-size: 16.5px }
-  .contacts { margin-top: 20px; gap: 10px 5vw }
-  .contacts a { font-size: clamp(13px, 3.6vw, 16px) }
-  .opportunities { font-size: 14px; margin-top: 24px }
+  .contacts { margin-top: 20px; gap: 10px min(4vw, 24px) }
+  .contacts a, .contacts summary { font-size: clamp(13px, 3.6vw, 16px) }
   .section { padding: 36px 0 42px }
   .section__body { margin-top: 20px }
   .ledger li, #news .ledger li { display: block }
@@ -278,11 +283,10 @@ h2::after { content: "."; color: var(--clay) }
     --clay: #694135;
     --rule: #ccc;
   }
-  .header, .footer, body::before, .opportunities summary { display: none }
+  .header, .footer, body::before, .email summary, .addresses { display: none }
   .wrap { width: 100% }
   .hero, .section { padding: 24px 0 }
   .pub, .ledger li { break-inside: avoid }
   .print { transform: none; box-shadow: none }
-  .contacts a[href^="mailto:"] { font-size: 0 }
-  .contacts a[href^="mailto:"]::after { content: "jeffreychou777@gmail.com"; font-size: 14px }
+  .email::after { content: "jeffreychou777@gmail.com"; font-size: 14px }
 }
