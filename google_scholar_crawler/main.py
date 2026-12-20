@@ -1,5 +1,4 @@
 from scholarly import scholarly
-import jsonpickle
 import json
 from datetime import datetime
 import os
@@ -10,6 +9,10 @@ def fetch_author(max_retries: int = 3, retry_delay_seconds: int = 30) -> dict:
         try:
             author_data: dict = scholarly.search_author_id(os.environ['GOOGLE_SCHOLAR_ID'])
             scholarly.fill(author_data, sections=['basics', 'indices', 'counts', 'publications'])
+            if author_data.get('scholar_id') != os.environ['GOOGLE_SCHOLAR_ID']:
+                raise ValueError('Unexpected Scholar profile')
+            if not isinstance(author_data.get('citedby'), int) or not author_data.get('publications'):
+                raise ValueError('Incomplete Scholar profile')
             return author_data
         except Exception as exc:
             if attempt == max_retries:
@@ -21,10 +24,9 @@ def fetch_author(max_retries: int = 3, retry_delay_seconds: int = 30) -> dict:
             time.sleep(retry_delay_seconds)
 
 author: dict = fetch_author()
-name = author['name']
 author['updated'] = str(datetime.now())
 author['publications'] = {v['author_pub_id']:v for v in author['publications']}
-print(json.dumps(author, indent=2))
+print(f"Fetched {author['citedby']} citations across {len(author['publications'])} publications")
 os.makedirs('results', exist_ok=True)
 with open(f'results/gs_data.json', 'w') as outfile:
     json.dump(author, outfile, ensure_ascii=False)

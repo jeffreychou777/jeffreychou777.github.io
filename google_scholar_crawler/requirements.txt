@@ -1,2 +1,3 @@
-scholarly>=1.7.11
-jsonpickle>=3.0
+scholarly==1.7.11
+# scholarly imports bibtexparser.bibdatabase, which was removed in v2.
+bibtexparser==1.4.3
