@@ -143,7 +143,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); tex
 h1 { font-size: clamp(68px, 7.25vw, 104px); line-height: 1.03; word-spacing: .025em; letter-spacing: -.037em; margin-left: -.025em; font-weight: 350 }
 h1 em { font-weight: 340; letter-spacing: -.037em }
 .bio { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.66; margin-top: 18px; text-wrap: pretty }
-.bio p + p { margin-top: 14px }
+.bio a { white-space: nowrap }
 .bio a, .ledger a { text-decoration-color: var(--clay) }
 .contacts { flex-wrap: wrap; gap: 12px 32px; margin-top: 30px }
 .contacts a, .contacts summary { gap: 9px; font-size: 16px; font-weight: 500; text-decoration: none }
@@ -162,14 +162,16 @@ summary::-webkit-details-marker { display: none }
   box-shadow: 0 5px 16px #32271812;
 }
 .contacts .addresses a { font-size: 14px; font-weight: 400; padding-block: 6px }
-.portrait { grid-column: 2; grid-row: 1 / span 3; justify-self: center; align-self: start; width: min(78%, 232px); margin-top: 4px }
+.portrait { grid-column: 2; grid-row: 1 / span 3; justify-self: center; align-self: center; width: min(78%, 232px) }
 .print {
-  padding: 10px;
+  width: 60%;
+  margin-inline: auto;
+  padding: 6px;
   background: #fffef9;
   transform: rotate(2.6deg);
   box-shadow: 0 1px 3px #32271820, 0 12px 24px -11px #32271835;
 }
-figcaption { justify-content: center; gap: 7px; margin-top: 25px; font-size: 14px; letter-spacing: .02em; color: var(--soft) }
+figcaption { justify-content: center; gap: 7px; margin-top: 18px; font-size: 14px; letter-spacing: .02em; color: var(--soft) }
 figcaption svg { width: 16px }
 
 /* Research and history */
@@ -216,7 +218,6 @@ h2::after { content: "."; color: var(--clay) }
   .wrap { width: 88% }
   .section { grid-template-columns: 24% 1fr }
   .hero { column-gap: 5% }
-  .portrait { margin-top: 18px }
 }
 @media (max-width: 860px) {
   :root { --bar: 76px }
@@ -243,10 +244,10 @@ h2::after { content: "."; color: var(--clay) }
   body::before { height: 470px; background-size: 710px auto; opacity: .63 }
   .wrap { width: 87.5% }
   .contacts a, .contacts summary { padding: 4px 0 }
-  .hero { grid-template-columns: 1fr 24.5%; gap: 0 4%; align-items: center; padding-block: 43px 44px }
+  .hero { grid-template-columns: 1fr 14.7%; gap: 0 4%; align-items: center; padding-block: 43px 44px }
   h1 { font-size: 11.15vw; line-height: 1; margin-top: .08em }
   .portrait { display: contents }
-  .print { grid-column: 2; grid-row: 1 / span 2; padding: 4px; margin-right: 3px }
+  .print { grid-column: 2; grid-row: 1 / span 2; width: auto; padding: 2.4px; margin-inline: 0 1.8px }
   figcaption { justify-content: flex-start; font-size: 13px; margin-top: 0; align-self: start; gap: 4px }
   figcaption svg { width: 14px }
   .bio, .contacts { grid-column: 1/-1 }
